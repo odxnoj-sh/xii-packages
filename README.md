@@ -1,30 +1,34 @@
-# MINIXEL packages
+# xii-packages
 
-Official signed i686 packages for MINIXEL ABI 84.
-The release public modulus is stored in keys/release.
+Signed packages for [XII](https://github.com/odxnoj-sh/XII): 119 programs for
+x86_64, 7 for i686 and 2 data files that work on both. XII already knows this
+repository, so there is nothing to set up:
 
-For an authorized release, run the following from the MINIXEL source tree.
-Set OWNER to the publishing account and KEY to the private RSA-2048 signing
-key outside all repositories. Choose a new sequence and release tag for each
-update. Build the binaries with the minixel-ports recipe first.
+    cpkg update
+    cpkg search
+    cpkg install tetris
 
-    seq=3
-    tag=assets-$seq
-    out=build/packages-$seq
-    export REPO_URL=https://github.com/$OWNER/minixel-packages/releases/download/$tag
-    mkdir "$out"
-    sh ../minixel-ports/recipes/build.sh "$out" > "$out/records"
-    python3 tools/mxp.py sign stable "$seq" "$out/records" "$KEY" "$out/index"
-    gh release create "$tag" "$out"/*.mxp "$out/index" --repo "$OWNER/minixel-packages" --title "$tag" --latest
+`cpkg install` takes one package at a time and gets what it needs by itself.
+`man cpkg` has the rest.
 
-Keep all previous releases. Each asset URL names its release tag and SHA-256.
-The stable client entry follows the latest release:
+## Where things are
 
-    on|stable|https://github.com/OWNER/minixel-packages/releases/latest/download/index|release
+- The packages and the signed index are in the
+  [releases](https://github.com/odxnoj-sh/xii-packages/releases).
+- `x86_64-1-sources.tar` in the `x86_64-1` release has the upstream sources,
+  patches and recipes of the x86_64 packages. The current recipes are in
+  [ports/packages](https://github.com/odxnoj-sh/XII/tree/main/ports/packages).
+- The i686 packages were built from
+  [minixel-ports](https://github.com/odxnoj-sh/minixel-ports).
+- `keys/release` is the public key, the same file as `/etc/cpkg/keys/release`
+  in XII. It was replaced on 25 December 2026. An older XII doesn't accept the
+  new index and has to be installed again.
 
-Install the independently authenticated 256-byte public modulus in
-/etc/mxp/keys/release before enabling the repository. For rotation, provision
-the replacement key locally before switching to a higher sequence signed by
-that key. For static HTTPS hosting, set REPO_URL to the immutable asset
-directory, upload assets first, then rename the signed index into place at
-the configured index URL.
+## Publishing
+
+The format and the steps are in
+[ports/cpkg/README.md](https://github.com/odxnoj-sh/XII/blob/main/ports/cpkg/README.md).
+
+Never delete an old release or replace a file in it, the index links to them.
+Don't make a new repository called `minixel-packages` either: this one had that
+name before, and the i686 links still go through it.
