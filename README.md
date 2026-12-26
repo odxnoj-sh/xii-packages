@@ -15,9 +15,9 @@ repository, so there is nothing to set up:
 
 - The packages and the signed index are in the
   [releases](https://github.com/odxnoj-sh/xii-packages/releases).
-- `x86_64-2` is for XII 0.2 and later, which reads the asset `index2`. The
+- `x86_64-3` is for XII 0.2 and later, which reads the asset `index2`. The
   asset `index` is the old list for XII 0.1, copy it to every new release.
-- `x86_64-2-sources.tar` in the `x86_64-2` release has the upstream sources,
+- `x86_64-3-sources.tar` in the `x86_64-3` release has the upstream sources,
   patches and recipes of the x86_64 packages, `x86_64-1` has the older ones. The current recipes are in
   [ports/packages](https://github.com/odxnoj-sh/XII/tree/main/ports/packages).
 - The i686 packages were built from
