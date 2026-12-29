@@ -1,7 +1,7 @@
 # xii-packages
 
-Signed packages for [XII](https://github.com/odxnoj-sh/XII): 217 programs for
-x86_64, 7 for i686 and 6 data files that work on both. XII already knows this
+Signed packages for [XII](https://github.com/odxnoj-sh/XII): 219 programs for
+x86_64, 7 for i686 and 7 data files that work on both. XII already knows this
 repository, so there is nothing to set up:
 
     cpkg update
@@ -15,11 +15,11 @@ repository, so there is nothing to set up:
 
 - The packages and the signed index are in the
   [releases](https://github.com/odxnoj-sh/xii-packages/releases).
-- `x86_64-4` is for XII 0.2 and later, which reads the asset `index2`. The
-  asset `index` is the old list for XII 0.1, copy it to every new release.
-- `x86_64-4-sources.tar` in the `x86_64-4` release has the upstream sources,
-  patches and recipes of the x86_64 packages, the older releases have their
-  own. The current recipes are in
+- XII 0.3.2 and later reads the asset `index3`, 0.2 to 0.3.1 read `index2`.
+  The asset `index` is the old list for XII 0.1, copy it to every new release.
+- `x86_64-5` has `catnip`, `pounce`, `pounce-index` and `upgrade-xii`, the
+  other x86_64 packages are in `x86_64-4`. Each release has the upstream
+  sources, patches and recipes of its packages in a `-sources.tar`. The current recipes are in
   [ports/packages](https://github.com/odxnoj-sh/XII/tree/main/ports/packages).
 - The i686 packages were built from
   [minixel-ports](https://github.com/odxnoj-sh/minixel-ports).
